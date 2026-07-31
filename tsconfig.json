@@ -20,9 +20,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
 
-    /* Deprecation */
-    "ignoreDeprecations": "6.0",
-
     /* Path alias */
     "baseUrl": ".",
     "paths": {
