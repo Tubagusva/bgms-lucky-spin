@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   BAKSO GEPENG MAS SLAMET — LUCKY SPIN
+   Global styling: screen-print / warung poster language.
+   Everything here is CSS + SVG data-URIs, so there are no image
+   dependencies that can break at the venue.
+   ------------------------------------------------------------------ */
+
+:root {
+  --bgms-red: #ed3022;
+  --bgms-yellow: #fae260;
+  --bgms-blue: #212ceb;
+  --bgms-paper: #eaeae2;
+  --bgms-ink: #2e2322;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bgms-paper);
+    color: var(--bgms-ink);
+    font-family: Archivo, Inter, system-ui, -apple-system, sans-serif;
+    /* Paper grain: two low-opacity dot grids offset from each other. */
+    background-image:
+      radial-gradient(rgba(46, 35, 34, 0.07) 1px, transparent 1px),
+      radial-gradient(rgba(46, 35, 34, 0.05) 1px, transparent 1px);
+    background-size: 14px 14px, 14px 14px;
+    background-position: 0 0, 7px 7px;
+    overflow-x: hidden; /* rule: never allow horizontal scroll on mobile */
+  }
+
+  /* Visible, on-brand focus ring for keyboard users. */
+  :focus-visible {
+    outline: 3px solid var(--bgms-blue);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--bgms-yellow);
+    color: var(--bgms-ink);
+  }
+}
+
+@layer components {
+  /* Hard 3px ink outline — used on nearly every surface. */
+  .ink-box {
+    @apply border-[3px] border-brand-ink;
+  }
+
+  /* Chunky poster button. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border-[3px] border-brand-ink px-6 py-3
+           font-display text-lg uppercase tracking-wide shadow-hard transition-transform
+           active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-45 shadow-hard-sm;
+  }
+  .btn-red {
+    @apply btn bg-brand-red text-brand-paper;
+  }
+  .btn-yellow {
+    @apply btn bg-brand-yellow text-brand-ink;
+  }
+  .btn-blue {
+    @apply btn bg-brand-blue text-brand-paper;
+  }
+  .btn-paper {
+    @apply btn bg-brand-paper text-brand-ink;
+  }
+
+  .field-label {
+    @apply mb-1 block font-sans text-xs font-bold uppercase tracking-[0.18em] text-brand-ink/80;
+  }
+
+  .field-input {
+    @apply w-full border-[3px] border-brand-ink bg-white px-4 py-3 font-sans text-base
+           text-brand-ink placeholder:text-brand-ink/35 focus:bg-brand-yellow/30;
+  }
+
+  /* Small rotated label, like a price sticker. */
+  .tag {
+    @apply inline-block border-[3px] border-brand-ink px-3 py-1 font-display text-xs uppercase tracking-widest;
+  }
+
+  /* Ticket stub: notched edges via radial gradients. */
+  .ticket {
+    background-color: var(--bgms-paper);
+    background-image:
+      radial-gradient(circle at 0 50%, transparent 12px, var(--bgms-ink) 12px, var(--bgms-ink) 15px, transparent 15px),
+      radial-gradient(circle at 100% 50%, transparent 12px, var(--bgms-ink) 12px, var(--bgms-ink) 15px, transparent 15px);
+    background-repeat: no-repeat;
+  }
+}
+
+@layer utilities {
+  /* Halftone dot field — the core print texture of the identity. */
+  .halftone {
+    background-image: radial-gradient(currentColor 1.6px, transparent 1.7px);
+    background-size: 8px 8px;
+  }
+  .halftone-lg {
+    background-image: radial-gradient(currentColor 3px, transparent 3.2px);
+    background-size: 14px 14px;
+  }
+
+  /* Diagonal warning stripes for sold-out / admin states. */
+  .stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(46, 35, 34, 0.16) 0 8px,
+      transparent 8px 16px
+    );
+  }
+
+  /* Slightly misregistered "second plate" text shadow (screen-print offset). */
+  .misprint {
+    text-shadow: 3px 3px 0 var(--bgms-blue);
+  }
+  .misprint-red {
+    text-shadow: 3px 3px 0 var(--bgms-red);
+  }
+
+  .text-outline-ink {
+    -webkit-text-stroke: 2px var(--bgms-ink);
+    paint-order: stroke fill;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion: the app also shortens the spin programmatically
+   (see src/hooks/useReducedMotion.ts), but this is the CSS backstop.
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* The wheel is exempt: its transition duration is set inline in JS so the
+     pointer still lands on the correct segment, just much faster. */
+  .wheel-rotor {
+    transition-duration: revert !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
