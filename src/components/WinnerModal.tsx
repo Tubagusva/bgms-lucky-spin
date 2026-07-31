@@ -127,9 +127,21 @@ export default function WinnerModal({ open, result, needsSize, onChooseSize, onC
 
 /** Short product copy — editorial, not marketing filler. */
 const PRIZE_COPY: Record<SpinResult['prizeKey'], string> = {
-  zine: 'A risograph-flavoured zine documenting the Bakso Gepeng Mas Slamet cart, its regulars and its route across Jabodetabek.',
-  tshirt: 'Screen-printed tee carrying the Mas Slamet lock-up. External sizes L, XL and XXL; internal allocation is crew-only.',
-  stickerPack: 'The full sticker collection — cart, rooster bowl, plastic stool and the "Siap Membaksokan Jabodetabek" seal.',
-  keychain: 'Stacked three-piece keychain: mangkok ayam, typography tag and the red plastic stool.',
-  toteBag: 'Daily-wear tote in warung colours, built for a bowl, a zine and everything else you pick up today.',
+  tshirt:
+    'Screen-printed tee carrying the Mas Slamet lock-up. External sizes L, XL and XXL; internal allocation is crew-only.',
+
+  keychain1:
+    'Stacked three-piece keychain: mangkok ayam, typography tag and the red plastic stool.',
+
+  keychain2:
+    'Stacked three-piece keychain: mangkok ayam, typography tag and the red plastic stool.',
+
+  toteBag1:
+    'Daily-wear tote in warung colours, built for a bowl, a zine and everything else you pick up today.',
+
+  toteBag2:
+    'Daily-wear tote in warung colours, built for a bowl, a zine and everything else you pick up today.',
+
+  zine:
+    'A risograph-flavoured zine documenting the Bakso Gepeng Mas Slamet cart, its regulars and its route across Jabodetabek.',
 };

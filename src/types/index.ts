@@ -10,7 +10,7 @@ export type SkuKey = 'tshirt' | 'keychain' | 'toteBag';
  * Keychain, and two Tote Bag — the duplicate pairs share the same
  * physical stock pool (see prizes.ts) but each gets its own wedge.
  */
-export type PrizeKey = 'tshirt' | 'keychain1' | 'keychain2' | 'toteBag1' | 'toteBag2';
+export type PrizeKey = 'tshirt' | 'keychain1' | 'keychain2' | 'toteBag1' | 'toteBag2' | 'zine';
 
 export interface SkuConfig {
   label: string;

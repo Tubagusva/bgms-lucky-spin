@@ -10,7 +10,11 @@ import { segmentByKey, wheelSegments } from '@/config/prizes';
 import { useAppState, useSessionResult } from '@/hooks/useAppState';
 import { claimPrize, spin, type Participant } from '@/lib/engine';
 import { logSpinToSheet } from '@/lib/googleSheets';
-import { segmentIndex, selectableSegments, totalRemaining, wheelDisplaySegments } from '@/lib/selection';
+import {
+  selectableSegments,
+  totalRemaining,
+  wheelDisplaySegments
+} from '@/lib/selection';
 import { playWin } from '@/lib/sound';
 import { clearSessionResultId } from '@/lib/storage';
 import type { SpinResult } from '@/types';
