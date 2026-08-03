@@ -10,7 +10,7 @@ export const appConfig = {
     tagline: 'Ready to Bakso-kan the Day?',
     subline: 'Enter your name and spin the wheel to win exclusive merchandise.',
     partner: 'Nord & Smith',
-    footNote: 'Siap Membaksokan Jabodetabek',
+    footNote: 'NORD & SMITH',
   },
 
   /** Claim codes render as PREFIX-YEAR-0001. */

@@ -220,7 +220,6 @@ export default function SpinPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
             <span className="tag bg-brand-yellow text-brand-ink">Asli Cipete</span>
             <span className="tag bg-brand-paper text-brand-ink">{appConfig.rules.publicStockNote}</span>
             <span className="tag flex items-center gap-2 bg-brand-blue text-brand-paper">
-              <NordSmithMark className="h-4 w-4" />
               {appConfig.brand.partner}
             </span>
           </div>
